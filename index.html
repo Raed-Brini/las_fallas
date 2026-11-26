@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Fallas — Fuego, Arte y Sátira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============================================================
+   DESIGN TOKENS  (shared with the València guide)
+   ============================================================ */
+:root{
+  --orange:#f97316; --orange-dark:#c2550f; --gold:#d4a843;
+  --white:#fff; --off-white:#faf9f7;
+
+  --heritage-bg:#1a1510; --heritage-text:#e8dfd0; --heritage-muted:#a89b88;
+  --mod-bg:#f4f2ed; --mod-text:#1a1a1a;
+  --gast-bg:#f5ede3; --gast-text:#2d1a0e; --gast-muted:#7a5a40; --gast-accent:#b8431a;
+  --life-bg:#e8f0f5; --life-text:#0d2535; --life-muted:#46657a;
+
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --display:'Playfair Display','Cormorant Garamond',Georgia,serif;
+  --alt:'Outfit','DM Sans',system-ui,sans-serif;
+
+  --section-pad:clamp(4.5rem,8vw,9rem);
+  --container:1240px;
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --t-fast:200ms ease; --t-mid:400ms ease; --t-slow:700ms cubic-bezier(.25,.46,.45,.94);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;font-size:1rem;line-height:1.7;background:var(--off-white);color:#1a1a1a;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::selection{background:#fde68a;color:#1a1a1a}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+
+/* Scroll reveal (only active when JS runs) */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar{position:fixed;inset:0 0 auto;z-index:100;padding:1.4rem 0;transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
+#navbar.scrolled{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.07);padding:.8rem 0}
+.nav-inner{max-width:var(--container);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:.55rem}
+.logo-mark{width:2.4rem;height:2.4rem;background:var(--orange);border-radius:.6rem;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 16px rgba(249,115,22,.4);flex-shrink:0;transition:transform .3s ease}
+.nav-logo:hover .logo-mark{transform:rotate(15deg)}
+.logo-wordmark{font-weight:700;font-size:1.05rem;letter-spacing:.1em;color:#fff;transition:color .3s ease}
+#navbar.scrolled .logo-wordmark{color:#1a1a1a}
+.nav-links{display:flex;gap:2.5rem}
+.nav-link{position:relative;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);padding-bottom:2px;transition:color .2s ease}
+#navbar.scrolled .nav-link{color:#555}
+.nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--orange);transition:width .3s ease}
+.nav-link:hover,.nav-link.active{color:var(--orange)!important}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+#navbar:not(.scrolled) .nav-link.active{color:#fff!important}
+#navbar:not(.scrolled) .nav-link.active::after{background:#fff}
+
+.hamburger{display:none;flex-direction:column;gap:5px;padding:10px;margin:-10px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:background .2s ease,transform .3s ease,opacity .3s ease}
+#navbar.scrolled .hamburger span{background:#1a1a1a}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;background:#fff;border-top:1px solid #eee;padding:.5rem var(--gutter) 1rem;box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.mobile-menu.open{display:flex}
+.mobile-link{padding:.95rem 0;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#555;border-bottom:1px solid #f0f0f0;transition:color .2s ease}
+.mobile-link:last-child{border-bottom:none}
+.mobile-link:hover{color:var(--orange-dark)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:7rem 0 6rem;background:radial-gradient(circle at 70% 30%,#8a3410,#14100e 72%)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;filter:brightness(.5) saturate(1.1);transform:scale(1.04);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 var(--gutter);max-width:900px;animation:heroUp 1s cubic-bezier(.25,.46,.45,.94) .2s both}
+@keyframes heroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-badge{display:inline-block;padding:.4rem 1.1rem;border-radius:999px;background:rgba(249,115,22,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(249,115,22,.4);color:#fde0bf;font-family:var(--alt);font-size:.8rem;font-weight:600;letter-spacing:.06em;margin-bottom:1.6rem}
+.hero-heading{font-family:var(--display);font-size:clamp(2.7rem,9vw,7rem);font-weight:900;line-height:1.04;letter-spacing:-.02em;margin-bottom:1.5rem;color:#fff;max-width:none;overflow-wrap:break-word}
+.hero-accent{display:block;font-style:italic;font-weight:700;color:var(--orange)}
+.hero-sub{font-family:var(--alt);font-size:clamp(1rem,1.8vw,1.18rem);font-weight:300;color:rgba(255,255,255,.82);max-width:36rem;margin:0 auto 2.2rem;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-btn-primary,.hero-btn-ghost{font-family:var(--alt);font-size:.88rem;font-weight:700;letter-spacing:.02em;padding:.95rem 2.2rem;border-radius:999px;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.hero-btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 28px rgba(249,115,22,.38)}
+.hero-btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 12px 36px rgba(249,115,22,.45)}
+.hero-btn-ghost{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.hero-btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;animation:scrollBounce 2s infinite}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.hero-mouse{width:1.5rem;height:2.4rem;border:2px solid rgba(255,255,255,.4);border-radius:999px;display:flex;justify-content:center;padding-top:.4rem}
+.hero-mouse-dot{width:3px;height:6px;background:#fff;border-radius:999px;animation:dotFade 2s infinite}
+@keyframes dotFade{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ============================================================
+   SHARED SECTION PARTS
+   ============================================================ */
+.section{padding:var(--section-pad) 0}
+.sec-label{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}
+.sec-number{font-family:var(--serif);font-size:.85rem;font-weight:600;letter-spacing:.05em;opacity:.6;font-style:normal}
+.sec-tag{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid currentColor;border-radius:100px;opacity:.7}
+.sec-heading{font-family:var(--serif);font-size:clamp(2.8rem,7vw,6.5rem);font-weight:700;line-height:.95;letter-spacing:-.02em;max-width:none}
+.sec-heading em{font-style:italic;font-weight:300;color:var(--em)}
+.sec-sub{font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:40rem;margin:1.4rem 0 0}
+.sec-head{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.head-row{display:flex;align-items:flex-start;gap:clamp(2rem,5vw,5rem)}
+.head-row .sec-label{flex-shrink:0;padding-top:1.1rem;margin:0}
+
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem}
+.card-title{font-family:var(--serif);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:600;line-height:1.1;margin-bottom:1.2rem}
+.card-title em{font-style:italic;font-weight:400}
+.card-desc{font-size:1rem;line-height:1.8;max-width:none}
+.img-box{position:relative;overflow:hidden;border-radius:.75rem;background:linear-gradient(135deg,#8a3410,#2a1812)}
+.img-box img{width:100%;height:100%;transition:transform var(--t-slow)}
+.img-label{position:absolute;left:1rem;bottom:1rem;max-width:calc(100% - 2rem);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:rgba(255,255,255,.92);background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:.4rem .8rem;border-radius:100px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.chips span{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .75rem;border:1px solid currentColor;border-radius:100px;opacity:.85}
+.more{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:gap var(--t-mid),opacity var(--t-fast);margin-top:.4rem}
+.more:hover{gap:.9rem}
+.more svg{flex-shrink:0}
+
+/* ============================================================
+   01 — HISTORIA  (dark warm stone)
+   ============================================================ */
+.sec-heritage{--muted:var(--heritage-muted);--em:var(--gold);background:var(--heritage-bg);color:var(--heritage-text);padding-bottom:calc(var(--section-pad)*1.2)}
+.sec-heritage .hc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:clamp(2rem,4vw,3.5rem);padding-bottom:clamp(2rem,4vw,3.5rem)}
+.sec-heritage .img-box{aspect-ratio:4/3}
+.sec-heritage .hc:hover .img-box img{transform:scale(1.05)}
+.sec-heritage .eyebrow{color:var(--gold)}
+.sec-heritage .card-title em{color:var(--gold)}
+.sec-heritage .card-desc{color:var(--heritage-muted)}
+.facts{display:flex;gap:2.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12)}
+.facts b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--gold);line-height:1;margin-bottom:.35rem}
+.facts small{display:block;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--heritage-muted);line-height:1.4}
+.heritage-quote{max-width:var(--container);margin:3rem auto 0;padding:3rem var(--gutter) 0;border-top:1px solid rgba(255,255,255,.08);text-align:center;font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.6rem);font-weight:300;font-style:italic;line-height:1.35;color:var(--heritage-text)}
+.heritage-quote p{max-width:26ch;margin:0 auto}
+.heritage-quote span{display:block;margin-top:1.2rem;font-family:var(--sans);font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+/* ============================================================
+   02 — ARTE  (pale bone, architectural)
+   ============================================================ */
+.sec-modernity{--muted:#5f5f5f;--em:#8a8a8a;background:var(--mod-bg);color:var(--mod-text)}
+.sec-modernity .sec-sub{color:#666}
+.mod-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;margin-bottom:clamp(3rem,6vw,5rem)}
+.mod-feature .img-box{aspect-ratio:4/3}
+.mod-feature:hover .img-box img,.mod-secondary:hover .img-box img{transform:scale(1.04)}
+.mod-card{background:var(--mod-text);color:#fff;border-radius:.75rem;padding:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.mod-card .eyebrow{color:#fff;opacity:.65}
+.mod-card .card-title em{color:#f6b27a}
+.mod-card .card-desc{opacity:.82;margin-bottom:1.8rem}
+.mod-card .chips{margin-bottom:0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15)}
+.mod-secondary{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;border-top:1px solid rgba(0,0,0,.08);padding-top:clamp(2.5rem,5vw,4rem)}
+.mod-secondary .img-box{aspect-ratio:3/2}
+.mod-secondary .eyebrow{color:var(--orange-dark)}
+.mod-secondary .card-desc{color:#666;margin-bottom:1.5rem}
+.mod-secondary .more{color:var(--mod-text)}
+.mod-secondary .more:hover{color:var(--orange-dark)}
+
+/* ============================================================
+   03 — FUEGO  (warm terracotta editorial)
+   ============================================================ */
+.sec-gastronomy{--muted:var(--gast-muted);--em:var(--gast-accent);background:var(--gast-bg);color:var(--gast-text)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.timeline>div{background:rgba(255,255,255,.6);border-radius:.75rem;padding:1.5rem 1.3rem;border-top:3px solid var(--gast-accent)}
+.timeline b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,3.4vw,2.9rem);font-weight:700;line-height:1;color:var(--gast-accent);margin-bottom:.7rem}
+.timeline h4{font-size:1rem;font-weight:700;color:var(--gast-text);margin-bottom:.3rem;line-height:1.3}
+.timeline p{font-size:.88rem;line-height:1.55;color:var(--gast-muted)}
+.gast-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;margin-bottom:clamp(3rem,5vw,4.5rem)}
+.gast-hero .img-box{aspect-ratio:5/4}
+.gast-hero:hover .img-box img,.gast-card:hover .img-box img{transform:scale(1.04)}
+.gast-hero-card{background:var(--gast-accent);color:#fff;border-radius:.75rem;padding:clamp(2rem,3.5vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.gast-hero-card .eyebrow{opacity:.85}
+.gast-hero-card .card-title em{color:#ffd9b8}
+.gast-hero-card .card-desc{margin-bottom:1.6rem;opacity:.95}
+.gast-hero-card .chips{margin-bottom:0}
+.gast-card{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:rgba(255,255,255,.6);border-radius:.75rem;overflow:hidden;border-top:0}
+.gast-card .img-box{border-radius:0;min-height:280px;order:2}
+.gast-card-body{padding:clamp(1.8rem,3.5vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.gast-card .eyebrow{color:var(--gast-accent)}
+.gast-card .card-title em{color:var(--gast-accent)}
+.gast-card .card-desc{color:var(--gast-muted);margin-bottom:1.4rem}
+.gast-card .more{color:var(--gast-accent)}
+
+/* ============================================================
+   04 — FIESTA  (airy, coastal blue + sun)
+   ============================================================ */
+.sec-lifestyle{--muted:var(--life-muted);--em:#d4590a;background:var(--life-bg);color:var(--life-text)}
+.life-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:stretch}
+.life-card{border-radius:.75rem;overflow:hidden;display:flex;flex-direction:column}
+.life-card .img-box{border-radius:0;aspect-ratio:3/2;flex-shrink:0}
+.life-card:hover .img-box img{transform:scale(1.06)}
+.life-body{padding:clamp(1.6rem,3vw,2.4rem);display:flex;flex-direction:column;flex:1}
+.life-body .card-desc{margin-bottom:1.5rem;font-size:.95rem}
+.life-body .chips{margin-top:auto}
+.lc-dark{background:var(--life-text);color:#fff}
+.lc-dark .eyebrow{color:#ffb070}
+.lc-dark .card-title em{color:#ffb070}
+.lc-dark .card-desc{opacity:.8}
+.lc-dark .more{color:#ffb070;opacity:1}
+.lc-light{background:#fff;color:var(--life-text)}
+.lc-light .eyebrow{color:var(--orange-dark)}
+.lc-light .card-title em{color:var(--orange-dark)}
+.lc-light .card-desc{color:var(--life-muted)}
+.lc-light .more{color:var(--orange-dark)}
+.life-body .more{margin-top:0}
+
+/* ============================================================
+   STATS BAND
+   ============================================================ */
+.stats{background:#111;color:#fff;padding:3.5rem 0}
+.stats-inner{max-width:var(--container);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem clamp(1.5rem,4vw,3.5rem)}
+.sv{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.9rem);font-weight:700;color:var(--gold);line-height:1;margin-bottom:.5rem}
+.sk{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.stat-sep{width:1px;height:2.5rem;background:rgba(255,255,255,.12);flex-shrink:0}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:#fff;border-top:1px solid #eee;padding:3rem 0}
+.footer-inner{max-width:var(--container);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.footer-mark{width:2.4rem;height:2.4rem;background:var(--orange);border-radius:.6rem;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.4rem;line-height:1}
+.footer-nav{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-nav a{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#666;transition:color var(--t-fast)}
+.footer-nav a:hover{color:var(--orange-dark)}
+.footer-notes{max-width:var(--container);margin:2rem auto 0;padding:1.5rem var(--gutter) 0;border-top:1px solid #eee;display:flex;flex-direction:column;gap:.4rem}
+.footer-notes p{font-size:.78rem;line-height:1.6;color:#777;max-width:70ch}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1000px){
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .timeline>div:last-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+  .sec-heritage .hc,.mod-feature,.mod-secondary,.gast-hero,.gast-card,.life-cards{grid-template-columns:1fr}
+  .gast-card .img-box{order:0;min-height:0;aspect-ratio:3/2}
+  .head-row{flex-direction:column;gap:0}
+  .head-row .sec-label{padding-top:0;margin-bottom:1.6rem}
+  .mod-secondary{gap:2rem}
+  .stat-sep{display:none}
+  .stat-item{padding:.8rem 1.5rem}
+  .stats-inner{display:grid;grid-template-columns:1fr 1fr}
+  .stats-inner .stat-item:last-of-type{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #navbar{padding:1rem 0}
+  .hero{padding:6rem 0 5.5rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-btn-primary,.hero-btn-ghost{text-align:center}
+  .hero-scroll-indicator{display:none}
+  .facts{gap:1.8rem}
+  .timeline{grid-template-columns:1fr;gap:.75rem}
+  .timeline>div,.timeline>div:last-child{grid-column:auto;display:grid;grid-template-columns:5.4rem 1fr;column-gap:.8rem;align-items:start;padding:1.1rem 1.2rem}
+  .timeline b{grid-row:1/3;margin:0;font-size:2.3rem}
+  .timeline h4{align-self:end}
+  .life-body,.mod-card,.gast-hero-card,.gast-card-body{padding:1.6rem 1.4rem}
+  .img-label{font-size:.62rem;left:.7rem;bottom:.7rem;max-width:calc(100% - 1.4rem)}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-nav{justify-content:center;gap:1.2rem 1.6rem}
+  .footer-notes{text-align:center;align-items:center}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 3.2-1.8 4.6-3.2 6.6C7.4 10.6 6 12.4 6 15a6 6 0 0 0 12 0c0-2.2-1-3.8-2.2-5.2-.4 1.6-1.2 2.4-2.2 2.8.8-3.6-.2-7-1.6-10.6z"/></svg>
+      </div>
+      <span class="logo-wordmark">FALLES</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#historia">Historia</a>
+      <a class="nav-link" href="#arte">Arte</a>
+      <a class="nav-link" href="#fuego">Fuego</a>
+      <a class="nav-link" href="#fiesta">Fiesta</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="#historia">Historia</a>
+    <a class="mobile-link" href="#arte">Arte</a>
+    <a class="mobile-link" href="#fuego">Fuego</a>
+    <a class="mobile-link" href="#fiesta">Fiesta</a>
+  </div>
+</nav>
+
+<header class="hero" id="hero" data-spy>
+  <div class="hero-bg"><img src="https://blog.visitvalencia.com/hubfs/pichiavo%20macleta.jpg" alt="Falla monumental durante las Fallas de València" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Fallas2017_Mascletà_06.jpg?width=2000'}else{this.remove()}"></div>
+  <div class="hero-content">
+    <p class="hero-badge">Del 15 al 19 de marzo · València</p>
+    <h1 class="hero-heading">Cinco noches <em class="hero-accent">de fuego</em></h1>
+    <p class="hero-sub">Cada primavera, València construye figuras enormes de cartón y madera. Las llena de chistes sobre la vida de cada día y, al final, las quema. Así se celebra San José desde hace muchos años.</p>
+    <div class="hero-actions">
+      <a class="hero-btn-primary" href="#historia">Conocer la fiesta</a>
+      <a class="hero-btn-ghost" href="#fuego">Ver el calendario</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true"><div class="hero-mouse"><div class="hero-mouse-dot"></div></div></div>
+</header>
+
+<!-- 01 -->
+<section id="historia" class="section sec-heritage" data-spy>
+  <div class="wrap sec-head">
+    <div class="sec-label"><span class="sec-number">01</span><span class="sec-tag">Historia</span></div>
+    <h2 class="sec-heading">De la hoguera <em>al monumento</em></h2>
+    <p class="sec-sub">Todo empezó de forma sencilla. Los carpinteros quemaban la madera que les sobraba la noche antes del día de San José. Poco a poco, aquel fuego se hizo más grande y más bonito, hasta convertirse en arte.</p>
+  </div>
+
+  <article class="wrap hc reveal">
+    <figure class="img-box">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Falla_del_Ayuntamiento_Valencia_2019_(3).jpg?width=1400" alt="Falla de la plaza del Ayuntamiento" loading="lazy" onerror="this.remove()">
+      <figcaption class="img-label">La falla grande de la plaza del Ayuntamiento</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="eyebrow">Una fiesta que sigue viva</p>
+      <h3 class="card-title">Los carpinteros y sus <em>parots</em></h3>
+      <p class="card-desc">Según la historia más conocida, en invierno los carpinteros colgaban sus lámparas de unos palos de madera, llamados parots. Cuando llegaba marzo, quemaban esos palos para dar la bienvenida a la primavera. Después, la gente les puso ropa vieja encima, y así nacieron los primeros muñecos. Hoy, cada barrio tiene su grupo de vecinos que mantiene viva la fiesta.</p>
+      <div class="facts">
+        <div><b>2016</b><small>Patrimonio de la UNESCO</small></div>
+        <div><b>+350</b><small>fallas en la ciudad</small></div>
+      </div>
+    </div>
+  </article>
+
+  <blockquote class="heritage-quote reveal"><p>Se trabaja durante meses para hacerla y se quema en una sola noche.</p><span>Así son las Fallas</span></blockquote>
+</section>
+
+<!-- 02 -->
+<section id="arte" class="section sec-modernity" data-spy>
+  <div class="wrap sec-head head-row">
+    <div class="sec-label"><span class="sec-number">02</span><span class="sec-tag">Arte</span></div>
+    <div>
+      <h2 class="sec-heading">Humor <em>a todo color</em></h2>
+      <p class="sec-sub">Una falla es una escena con varios pisos, llena de muñecos llamados ninots. Se ríen de los políticos, de la gente famosa y de las costumbres de cada día.</p>
+    </div>
+  </div>
+
+  <div class="wrap mod-feature reveal">
+    <figure class="img-box">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Maeztu_Lleons_2015_12.jpg?width=1400" alt="Ninots satíricos de una falla" loading="lazy" onerror="this.remove()">
+      <figcaption class="img-label">Ninots graciosos, Fallas 2015</figcaption>
+    </figure>
+    <div class="mod-card txt">
+      <p class="eyebrow">Papel, cartón y madera</p>
+      <h3 class="card-title">El ninot, <em>un chiste de siete metros</em></h3>
+      <p class="card-desc">Los artistas falleros trabajan todo el año en sus talleres. Hacen las figuras, las unen, las lijan y las pintan. La noche del 19 de marzo todo se quema, menos un muñeco. Ese lo elige la gente para salvarlo.</p>
+      <div class="chips"><span>Humor</span><span>Cartón piedra</span><span>Taller fallero</span><span>Ninot salvado</span></div>
+    </div>
+  </div>
+
+  <div class="wrap mod-secondary reveal">
+    <figure class="img-box">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallas2017_18_Museo_Fallero.jpg?width=1400" alt="Esculturas en el Museo Fallero" loading="lazy" onerror="this.remove()">
+      <figcaption class="img-label">Museo Fallero de València</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="eyebrow">El que se salva</p>
+      <h3 class="card-title">Museo Fallero: <em>los ninots salvados</em></h3>
+      <p class="card-desc">Cada año, la gente vota y un ninot se salva del fuego. Ese muñeco va al museo y se queda allí para siempre. Así, el museo es como un álbum de recuerdos de la ciudad: hay un ninot por cada año, con sus bromas y su historia.</p>
+      <a class="more" href="#">Planear la visita <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="fuego" class="section sec-gastronomy" data-spy>
+  <div class="wrap sec-head head-row">
+    <div class="sec-label"><span class="sec-number">03</span><span class="sec-tag">Fuego</span></div>
+    <div>
+      <h2 class="sec-heading">Pólvora, ruido <em>y ceniza</em></h2>
+      <p class="sec-sub">La fiesta se siente con los oídos y con el pecho. Cada día suena la mascletà, y cada noche hay luces y fuego.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="timeline reveal">
+      <div><b>15</b><h4>La Plantà</h4><p>Las fallas ya están montadas en las calles.</p></div>
+      <div><b>16</b><h4>Mascletà</h4><p>Cada día a las 14:00 en la plaza del Ayuntamiento.</p></div>
+      <div><b>17–18</b><h4>La Ofrenda</h4><p>Desfile de flores para la Virgen de los Desamparados.</p></div>
+      <div><b>18</b><h4>Nit del Foc</h4><p>Gran noche de fuegos artificiales.</p></div>
+      <div><b>19</b><h4>La Cremà</h4><p>Todas las fallas se queman en la noche de San José.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap gast-hero reveal">
+    <figure class="img-box">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallas2017_Mascletà_03.jpg?width=1400" alt="Mascletà en València" loading="lazy" onerror="this.remove()">
+      <figcaption class="img-label">Mascletà, plaza del Ayuntamiento</figcaption>
+    </figure>
+    <div class="gast-hero-card txt">
+      <p class="eyebrow">Cada día a las dos de la tarde</p>
+      <h3 class="card-title">La mascletà: <em>un concierto de pólvora</em></h3>
+      <p class="card-desc">No son fuegos artificiales de colores en el cielo. Es ruido con ritmo, cada vez más fuerte. Miles de personas se juntan en la plaza y sienten el golpe en el pecho. Cuando termina el gran trueno final, todos aplauden.</p>
+      <div class="chips"><span>Ritmo</span><span>Pólvora</span><span>Plaza del Ayuntamiento</span></div>
+    </div>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="gast-card">
+      <figure class="img-box">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallas_2023,_Malvarrosa_01.jpg?width=1400" alt="Espectáculo de luces en la Malvarrosa" loading="lazy" onerror="this.remove()">
+        <figcaption class="img-label">Luces en la Malvarrosa, Fallas 2023</figcaption>
+      </figure>
+      <div class="gast-card-body txt">
+        <p class="eyebrow">La noche más larga</p>
+        <h3 class="card-title">La Cremà: <em>cuando todo arde</em></h3>
+        <p class="card-desc">Después de la medianoche del 19, las fallas se encienden una por una. Los bomberos mojan los edificios de al lado para que estén seguros. La gente mira casi en silencio. Cuando todo acaba, la ciudad ya empieza a pensar en la falla del año siguiente.</p>
+        <a class="more" href="#">Ver el programa <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="fiesta" class="section sec-lifestyle" data-spy>
+  <div class="wrap sec-head head-row">
+    <div class="sec-label"><span class="sec-number">04</span><span class="sec-tag">Fiesta</span></div>
+    <div>
+      <h2 class="sec-heading">La calle <em>es el escenario</em></h2>
+      <p class="sec-sub">Trajes, flores, música, buñuelos y churros con chocolate. Durante cinco días, todo el barrio sale a la calle y participa.</p>
+    </div>
+  </div>
+
+  <div class="wrap life-cards reveal">
+    <article class="life-card lc-dark">
+      <figure class="img-box">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallas2018_-_Ofrenda_10.jpg?width=1400" alt="Falleras en la Ofrenda de flores" loading="lazy" onerror="this.remove()">
+        <figcaption class="img-label">Falleras durante la Ofrenda, 2018</figcaption>
+      </figure>
+      <div class="life-body txt">
+        <p class="eyebrow">Trajes de seda y flores</p>
+        <h3 class="card-title">La Ofrenda <em>de flores</em></h3>
+        <p class="card-desc">Durante dos días, miles de falleras y falleros caminan hasta la plaza de la Virgen. Llevan ramos de flores y los dejan sobre un gran manto. Cada traje tiene su historia, y muchas veces pasa de una persona de la familia a otra.</p>
+        <div class="chips"><span>Fallera</span><span>Trajes</span><span>Virgen de los Desamparados</span></div>
+      </div>
+    </article>
+
+    <article class="life-card lc-light">
+      <figure class="img-box">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallas2018_-_Ofrenda_-_Plaza_01.jpg?width=1400" alt="Plaza de la Virgen durante la Ofrenda" loading="lazy" onerror="this.remove()">
+        <figcaption class="img-label">La plaza de la Virgen después de la Ofrenda</figcaption>
+      </figure>
+      <div class="life-body txt">
+        <p class="eyebrow">El sabor de marzo</p>
+        <h3 class="card-title">Buñuelos <em>y chocolate caliente</em></h3>
+        <p class="card-desc">Las churrerías y los puestos de la calle no cierran. Los buñuelos de calabaza con chocolate espeso son la merienda de las Fallas. Su olor llega desde lejos y avisa de que la fiesta está cerca.</p>
+        <a class="more" href="#">Dónde probarlos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="sv">5</span><span class="sk">días de fiesta</span></div>
+    <div class="stat-sep" aria-hidden="true"></div>
+    <div class="stat-item"><span class="sv">1</span><span class="sk">ninot salvado cada año</span></div>
+    <div class="stat-sep" aria-hidden="true"></div>
+    <div class="stat-item"><span class="sv">2016</span><span class="sk">Patrimonio de la UNESCO</span></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-mark" aria-hidden="true">F</div>
+    <nav class="footer-nav">
+      <a href="#historia">Historia</a><a href="#arte">Arte</a><a href="#fuego">Fuego</a><a href="#fiesta">Fiesta</a>
+    </nav>
+  </div>
+  <div class="footer-notes">
+    <p>Hecho por Raed Brini y Youssef Akrimi</p>
+    <p>Todos los derechos reservados 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var navbar=document.getElementById('navbar'),
+      hamburger=document.getElementById('hamburger'),
+      menu=document.getElementById('mobileMenu');
+
+  function updateNavbar(){
+    navbar.classList.toggle('scrolled', window.scrollY>60 || menu.classList.contains('open'));
+  }
+  window.addEventListener('scroll',updateNavbar,{passive:true});
+  updateNavbar();
+
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    hamburger.classList.toggle('open',open);
+    hamburger.setAttribute('aria-expanded',open);
+    updateNavbar();
+  }
+  hamburger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  menu.querySelectorAll('.mobile-link').forEach(function(l){l.addEventListener('click',function(){setMenu(false)})});
+
+  // Active link
+  var links=document.querySelectorAll('.nav-link'), map={};
+  links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){l.classList.remove('active')});
+          if(map[e.target.id])map[e.target.id].classList.add('active');
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('[data-spy]').forEach(function(s){spy.observe(s)});
+  }
+
+  // Smooth scroll with navbar offset
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=this.getAttribute('href');
+      if(id==='#')return e.preventDefault();
+      var t=document.querySelector(id); if(!t)return;
+      e.preventDefault();
+      var top=t.getBoundingClientRect().top+window.scrollY-(id==='#hero'?0:navbar.offsetHeight);
+      window.scrollTo({top:top,behavior:'smooth'});
+    });
+  });
+
+  // Reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+      });
+    },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else {
+    els.forEach(function(el){el.classList.add('visible')});
+  }
+})();
+</script>
+</body>
+</html>
